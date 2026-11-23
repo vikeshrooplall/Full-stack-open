@@ -1,10 +1,5 @@
 const mongoose = require('mongoose')
 
-// 4.16*: Blog List Expansion, step 4
-// Add a feature which adds the following restrictions to creating new users:
-// Both username and password must be given and both must be at least 3 characters
-// long. The username must be unique.
-
 const userSchema = new mongoose.Schema({
   username: {
     type: String,
@@ -13,7 +8,13 @@ const userSchema = new mongoose.Schema({
     minLength: 3
   },
   name: String,
-  passwordHash: String
+  passwordHash: String,
+  blogs: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Blog'
+    }
+  ]
 })
 
 userSchema.set('toJSON', {
