@@ -25,18 +25,25 @@ blogsRouter.post('/', middleware.userExtractor, async (request, response) => {
   response.status(201).json(savedBlog)
 })
 
-blogsRouter.delete('/:id', async (request, response) => {
+blogsRouter.delete('/:id', middleware.userExtractor, async (request, response) => {
   const id = request.params.id
-  const deletedBlog = await Blog.findByIdAndDelete(id)
+  const deletedBlog = await Blog.findById(id)
 
   if (!deletedBlog) {
     return response.status(404).json({ error: 'blog not found' })
   }
 
+  if (deletedBlog.user.toString() !== request.user.id.toString()) {
+    return response.status(403).json( {error: 'Only creator can delete this blog'} )
+  }
+
+  await deletedBlog.deleteOne()
   response.status(204).end()
+
 })
 
 blogsRouter.put('/:id', async (request, response) => {
+
   const updatedBlog = await Blog.findByIdAndUpdate(
     request.params.id,
     request.body,
