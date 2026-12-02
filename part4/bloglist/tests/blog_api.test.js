@@ -256,7 +256,6 @@ describe('when there is initially some blogs saved', () => {
 
       const response = await api
         .put(`/api/blogs/${blogToUpdate.id}`)
-        .set('Authorization', `Bearer ${token}`)
         .send({ likes: newLikes })
         .expect(200)
 
